@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#090e10">
+<title>我不是Token神 · 音乐视频</title>
+<meta property="og:title" content="我不是Token神 · 音乐视频">
+<meta property="og:image" content="https://runway-studio.github.io/token-mv/poster.jpg">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 27% 0,#10303370,transparent 57%),#090e10;color:#f3faf9;font-family:system-ui,"PingFang SC",sans-serif;min-height:100svh;display:grid;place-items:center}
+main{width:min(92vw,980px,calc((100svh - 204px)*1.78));min-width:min(92vw,620px);padding:24px 0}
+header,footer,nav{display:flex;align-items:center;justify-content:space-between}
+h1{font-size:clamp(24px,4vw,38px);letter-spacing:-.04em;margin:0;font-weight:850}
+h1 span{color:#65f4e8}
+small,time,footer{font:12px ui-monospace,monospace;color:#a2b7b8;letter-spacing:.06em}
+video{display:block;width:100%;height:auto;aspect-ratio:854/480;background:#000;margin:18px 0;border-radius:10px;box-shadow:0 16px 65px #0005}
+nav{gap:8px}
+button{flex:1;padding:12px 0 6px;text-align:left;cursor:pointer;border:0;border-top:2px solid #304347;background:none;color:#c8d3d4;font:500 14px system-ui}
+button:hover,button.active{color:#62f6e4;border-color:currentColor}
+time{margin-right:10px}
+footer{margin-top:20px}
+a{color:#efefef;text-decoration:none;font:14px system-ui}
+a:hover{color:#65f4e8}
+@media(max-width:660px){time{display:block;margin:0 0 5px}button{font-size:13px}small{font-size:10px}main{padding-top:6vh;align-self:start}video{margin:16px 0}nav{gap:6px}}
+@media(orientation:landscape) and (max-height:500px){main{width:100%;padding:0}video{height:100svh;margin:0}header,nav,footer{display:none}}
+</style>
+</head>
+<body>
+<main>
+<header><h1>我不是<span>Token</span>神</h1><small>MUSIC VIDEO</small></header>
+<video controls playsinline preload="metadata" poster="poster.jpg" src="token-mv.mp4" aria-label="播放《我不是Token神》全曲"></video>
+<nav aria-label="跳转到歌曲段落">
+<button data-s="0" class="active"><time>00:00</time>开场</button>
+<button data-s="12.333"><time>00:12</time>副歌</button>
+<button data-s="27.667"><time>00:28</time>说唱</button>
+<button data-s="64.417"><time>01:04</time>齐舞</button>
+<button data-s="101.75"><time>01:42</time>返场</button>
+</nav>
+<footer>01:57 · 480P · 24 FPS<a href="token-mv.mp4" download="我不是Token神_MV_480P.mp4">下载 MP4 ↓</a></footer>
+</main>
+<script>
+const v=document.querySelector('video'),b=[...document.querySelectorAll('button')];
+b.forEach(x=>x.onclick=()=>{v.currentTime=Number(x.dataset.s);v.play().catch(()=>{});});
+v.ontimeupdate=()=>{const active=b.filter(x=>+x.dataset.s<=v.currentTime+.01).pop(); b.forEach(x=>x.classList.toggle('active',x===active))};
+</script>
+</body>
+</html>
